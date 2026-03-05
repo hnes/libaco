@@ -46,6 +46,11 @@ extern "C" {
     #define ACO_REG_IDX_SP 5
     #define ACO_REG_IDX_BP 7
     #define ACO_REG_IDX_FPU 8
+#elif defined(__riscv) && (__riscv_xlen == 64)
+    #define ACO_REG_IDX_RETADDR 0
+    #define ACO_REG_IDX_SP 1
+    #define ACO_REG_IDX_BP 2
+    #define ACO_REG_IDX_FPU 26
 #else
     #error "platform no support yet"
 #endif
@@ -98,6 +103,12 @@ struct aco_s{
         void*  reg[8];
     #else
         void*  reg[9];
+    #endif
+#elif defined(__riscv) && (__riscv_xlen == 64)
+    #ifdef ACO_CONFIG_SHARE_FPU_MXCSR_ENV
+        void*  reg[14];
+    #else
+        void*  reg[27];
     #endif
 #else
     #error "platform no support yet"
